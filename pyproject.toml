@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tf-bag-coverage"
+version = "0.1.0"
+description = "Check ROS 2 TF time coverage at recorded sensor header stamps, offline."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["rosbags==0.11.11", "numpy>=1.23"]
+readme = "README.md"
+
+[project.scripts]
+tf-coverage = "tfcoverage:main"
+
+[tool.setuptools]
+py-modules = ["tfcoverage"]

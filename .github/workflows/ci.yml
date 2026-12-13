@@ -1,0 +1,44 @@
+name: checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          tf-coverage demo clean
+          tf-coverage check clean --sensor /scan --target odom
+          tf-coverage demo sparse --gap
+          code=0
+          tf-coverage check sparse --sensor /scan --target odom --max-gap-ms 150 || code=$?
+          test "$code" = 1
+  jazzy:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-venv ros-jazzy-tf2-ros-py ros-jazzy-geometry-msgs
+          source /opt/ros/jazzy/setup.bash
+          python3 -m venv --system-site-packages /tmp/check-env
+          source /tmp/check-env/bin/activate
+          python -m pip install .
+          export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+          python integration/jazzy.py

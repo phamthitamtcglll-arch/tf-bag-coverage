@@ -1,0 +1,29 @@
+name: Reproducible problem
+description: Báo lỗi có thể tái hiện / Report a reproducible failure
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide a minimal synthetic example. Remove names, credentials, absolute paths and proprietary robot data.
+        Chỉ dùng dữ liệu được phép chia sẻ. Xóa thông tin cá nhân và bí mật trước khi gửi.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Versions / Phiên bản
+      description: Release or commit, OS, Python, ROS and simulator versions if applicable
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction / Cách tái hiện
+      description: Commands and a small synthetic input or steps using a bundled fixture
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results / Kết quả mong đợi và thực tế
+      description: Include exit code, units and relevant JSON fields
+    validations:
+      required: true
