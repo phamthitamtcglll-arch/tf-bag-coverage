@@ -2,6 +2,10 @@
 
 Does a ROS 2 recording contain transforms at the timestamps of your laser scans? Inspect the bag offline before replaying a navigation stack. The CLI follows each sensor frame to a target through the nearest common ancestor, counts uncovered messages and reports the first ten failing timestamps with the responsible edges.
 
+[Try the four ROS 2 checks in Colab](https://colab.research.google.com/github/phamthitamtcglll-arch/diffdrive-motion-tests/blob/main/docs/ros2-checks.ipynb) · [Notebook source](https://github.com/phamthitamtcglll-arch/diffdrive-motion-tests/blob/main/docs/ros2-checks.ipynb)
+
+*Chạy thử cả bốn công cụ bằng dữ liệu mẫu, không cần cài ROS.*
+
 ## Chạy nhanh · Tiếng Việt
 
 Trong thư mục repo, dùng môi trường Python 3.10 trở lên. Không cần cài ROS. Sau khi cài đặt, lệnh `demo` tạo bản ghi MCAP. Lệnh kiểm tra cuối trả mã 1 vì ba trong số 11 bản tin nằm giữa hai mẫu TF cách nhau 400 ms, vượt ngưỡng 150 ms do người dùng đặt.
